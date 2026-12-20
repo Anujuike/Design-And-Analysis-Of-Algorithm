@@ -4,7 +4,7 @@
 
 using namespace std;
 
-int lcs(string x, string y, int m, int n){
+int lcs(string& x, string& y, int m, int n){
 	//base case
 	if(m == 0 || n == 0) return 0;
 
