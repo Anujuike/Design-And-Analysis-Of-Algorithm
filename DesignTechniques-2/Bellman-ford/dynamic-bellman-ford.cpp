@@ -1,0 +1,61 @@
+#include<iostream>
+#include<vector>
+#include <array>
+
+using namespace std;
+using Edges = vector<array<int, 3>>;
+const int INF = 1e9;
+
+bool bellmanFord(const Edges& edges, vector<int>& dist, int src, int n){
+    dist.assign(n, INF);
+    dist[src] = 0;
+    vector<int> next;
+
+    for(int i = 1; i <= n; i++){
+        next = dist;
+
+        for(auto& [u, v, w] : edges){
+            if(dist[u] != INF && dist[u] + w < next[v]){
+                next[v] = dist[u] + w;
+            }
+        }
+
+        if(next == dist) return true;  // early exit
+        if(i == n) return false;       // negative weigth cycle
+        dist = next;
+    }
+    return true;  // only reached if n <= 0
+}
+
+int main(){
+	// {from, destination, weight}
+	Edges edges = {
+		{2, 3, -3},
+		{4, 5, 2},
+		{0, 2, 5},
+		{3, 5, 7},
+		{1, 2, -2},
+		{0, 1, 4},
+		{3, 4, 4},
+		{1, 3, 6}
+	};
+	
+	// Number of vertices in the graph
+	int v = 6;
+	// Source vertex
+	int src = 0;
+	// Distance vector to hold the shortest distances from source
+	vector<int> dist;
+
+	if(!bellmanFord(edges, dist, src, v)){
+		cout << "Graph contains a negative cycle" << "\n";
+		return 0;
+	}
+
+	for (int i = 0; i < v; i++) {
+		if (dist[i] == INF) cout << "unreachable ";
+		else cout << dist[i] << " ";
+	}
+	cout << "\n";
+	return 0;	
+}
