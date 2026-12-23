@@ -40,7 +40,7 @@ int main(){
         }
     }
 	int v = 0;
-    for (auto& row : graph) {~
+    for (auto& row : graph) {
 		cout << "Vertex " << v << ": ";
         for (int d : row) {
             if (d == INF) cout << "INF ";
