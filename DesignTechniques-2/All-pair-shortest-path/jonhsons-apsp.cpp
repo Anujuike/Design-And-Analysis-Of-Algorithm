@@ -82,7 +82,7 @@ int main(){
 		{3,0,2}, {3,2,-5},
 		{4,3,6}
 	};
-int vcnt = 5;
+    int vcnt = 5;
 
     // step 1: add pseudovertex
     int s = addPseudoVertex(edge, vcnt);
