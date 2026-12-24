@@ -5,8 +5,6 @@
 #include <utility>
 #include <functional>
 
-//compile as : g++ -std=c++20 jonhsons-apsp.cpp
-
 using namespace std;
 using Edges = vector<array<int, 3>>;
 using Graph = vector<vector<pair<int,int>>>;
@@ -49,7 +47,16 @@ bool bellmanFord(const Edges& edge, vector<int>& dist, int n, int src){
 }
 
 void removePseudoVertex(Edges& edge, int s){
-    erase_if(edge, [s](const auto& e){ return e[0] == s; });
+    int k = 0;// next position for a kept edge
+
+    for(int i = 0; i < edge.size(); i++){
+        if(edge[i][0] != s){
+            edge[k] = edge[i];
+            k++;
+        }
+    }
+
+    edge.resize(k);
 }
 
 vector<int> dijkstra(const Graph& graph, int src){
